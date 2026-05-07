@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#071014" />
+    <title>ReplySafe: Scam Chat Simulator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app" class="phone-shell" aria-live="polite">
+      <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+      <section id="start-screen" class="screen start-screen">
+        <div class="logo-mark">Reply<span>Safe</span></div>
+        <p class="kicker">Scam Chat Simulator</p>
+        <h1>Survive the parcel delivery scam.</h1>
+        <p class="intro">Fast replies. Fake urgency. One suspicious link. Keep your cool.</p>
+        <button id="start-button" class="primary-button">Start Chat</button>
+      </section>
+
+      <section id="game-screen" class="screen game-screen hidden">
+        <header class="chat-header">
+          <div class="avatar" aria-hidden="true">D</div>
+          <div class="contact-block">
+            <div class="contact-row">
+              <strong>Delivery Assist</strong>
+              <span id="online-dot">online</span>
+            </div>
+            <small id="contact-subtitle">Unknown number - +60 11-4207 7739</small>
+          </div>
+          <button id="mute-button" class="icon-button" type="button" aria-label="Toggle audio">Audio</button>
+        </header>
+
+        <section class="status-panel" aria-label="Game status">
+          <div class="meter-row">
+            <span id="risk-label">Safe</span>
+            <div class="risk-track">
+              <div id="risk-fill"></div>
+            </div>
+          </div>
+          <div class="timer-track" aria-label="Decision timer">
+            <div id="timer-fill"></div>
+          </div>
+        </section>
+
+        <div id="notification" class="notification hidden">New message from unknown sender</div>
+        <section id="chat-log" class="chat-log" aria-label="Conversation"></section>
+        <div id="typing" class="typing hidden"><span></span><span></span><span></span></div>
+
+        <footer class="choice-panel">
+          <div id="choices" class="choices"></div>
+        </footer>
+      </section>
+
+      <section id="ending-screen" class="screen ending-screen hidden">
+        <div id="ending-badge" class="ending-badge">Safe Exit</div>
+        <h2 id="ending-title">You stayed in control.</h2>
+        <p id="ending-copy"></p>
+        <div class="score-card">
+          <div><span id="final-score">0</span><small>Total Score</small></div>
+          <div><span id="safe-score">0</span><small>Safety</small></div>
+          <div><span id="thinking-score">0</span><small>Critical Thinking</small></div>
+          <div><span id="resistance-score">0</span><small>Resistance</small></div>
+        </div>
+        <section id="analysis-list" class="analysis-list"></section>
+        <button id="replay-button" class="primary-button">Replay Scenario</button>
+      </section>
+    </main>
+
+    <script src="./src/scenario.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
